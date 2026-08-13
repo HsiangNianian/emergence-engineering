@@ -150,6 +150,12 @@ through `emergence mutate`, normally in shadow mode.
 | --- | --- | --- | --- |
 | `OPENAI_API_KEY` | Only for `propose` | none | Credential loaded by `pydantic-settings` from the environment or `.env`. |
 | `OPENAI_MODEL` | No | `gpt-5.6` | Model used by the OpenAI Responses API adapter. |
+| `OPENAI_BASEURL` | No | OpenAI SDK default | Optional HTTP(S) API root for an OpenAI-compatible endpoint. |
+
+`OPENAI_BASEURL` uses that exact spelling. For example, an OpenAI-compatible local gateway might
+use `OPENAI_BASEURL=http://localhost:8000/v1`. An empty or whitespace-only value is treated as unset;
+when unset, the adapter does not pass `base_url` and preserves the official SDK default. Endpoint
+compatibility and model availability remain the operator's responsibility.
 
 `.env` and experiment artifacts are ignored by Git. Never put credentials in topology metadata,
 proposals, or audit logs.

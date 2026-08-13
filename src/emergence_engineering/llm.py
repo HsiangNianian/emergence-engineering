@@ -33,7 +33,16 @@ class TopologyPlanner:
 
     def __init__(self, settings: Settings, client: _Client | None = None) -> None:
         self.settings = settings
-        self.client = client or cast(_Client, OpenAI(api_key=settings.require_openai_api_key()))
+        if client is None:
+            api_key = settings.require_openai_api_key()
+            if settings.openai_baseurl is None:
+                client = cast(_Client, OpenAI(api_key=api_key))
+            else:
+                client = cast(
+                    _Client,
+                    OpenAI(api_key=api_key, base_url=str(settings.openai_baseurl)),
+                )
+        self.client = client
 
     def propose(self, topology: Topology, signal: str) -> MutationProposal:
         payload = {
