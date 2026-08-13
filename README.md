@@ -1,58 +1,100 @@
 # Emergence Engineering
 
-**Bounded self-organization through adaptive roles and agent topologies.**
+**Executable research on bounded topology adaptation in multi-agent systems.**
 
-> Status: research scaffold / pre-alpha. The repository contains an executable safety baseline,
-> not evidence that general-purpose emergent organization has been solved.
+Emergence Engineering is a research and learning repository for studying how agent organizations
+may change without silently abandoning human intent.
 
-Emergence Engineering asks how a population of agents can revise its organization in response to
-environmental feedback without silently abandoning human intent. The engineering object is not a
-single prompt or a fixed workflow. It is a versioned topology state, a constrained mutation space,
-and the evidence needed to decide whether an observed reorganization is useful, safe, and genuinely
-emergent.
+The code is an executable research/reference prototype. It makes topology changes inspectable and
+replayable; it is not a production control plane or proof of general emergent organization.
 
-This repository begins with the deliberately less ambitious mechanism: **adaptive topology**. A
-topology can spawn or retire an agent, connect or disconnect a route, and change an active agent's
-budget. Every proposal is atomic, bounded by immutable policy, checked against deterministic
-invariants, and recorded for shadow evaluation and replay.
+> **Status:** pre-alpha research scaffold. The deterministic safety baseline works and is tested.
+> Evaluation harnesses, decentralized coordination, and emergence claims remain roadmap work.
+
+## Who this is for
+
+This repository serves three groups that need the same thing: precise concepts backed by runnable
+artifacts.
+
+- **New agent developers** who want to learn the difference between routing, topology adaptation,
+  and emergence without starting from a large framework.
+- **Agent infrastructure builders** who need typed state, bounded mutations, invariants, shadow
+  evaluation, audit records, and replay as reference surfaces.
+- **Frontier agent developers and researchers** who want falsifiable baselines for role formation,
+  decentralized coordination, resilience, and safe organizational change.
+
+You should already be comfortable with Python and basic agent workflows. No LangGraph, AutoGen, or
+other orchestration framework is required.
+
+## Choose a path
+
+### Learn
+
+Start with [`docs/concepts`](docs/concepts/README.md), then validate the baseline topology and shadow
+the included reviewer failover. Compare the actual state, candidate state, and audit record.
+
+This path teaches why adaptive topology is a mechanism, why it is not automatically emergence, and
+why an LLM proposal is not authorization.
+
+### Build
+
+Read `models.py`, `invariants.py`, and `engine.py` in that order. Use the package as a small reference
+for topology-as-state, atomic mutation, policy checks, shadow evaluation, and digest-checked replay.
+
+The prototype is designed to be inspected and adapted. It does not provide durable transactions,
+concurrent mutation handling, tool execution, or production isolation.
+
+### Research
+
+Begin with the fixed topology and central failover proposal as control conditions. Then define a
+local interaction protocol, preregister metrics, run multiple seeds, and preserve negative results.
+
+Use [`experiments`](experiments/README.md), [`evals`](evals/README.md), and the roadmap exit criteria
+to separate an adaptive-system result from an emergence claim.
 
 ## Definition
 
-**Emergence Engineering** is the study and construction of conditions under which useful global
-organization arises from local agent interactions, feedback, and selection—while remaining inside
-explicit safety, authority, and resource boundaries.
+**Emergence Engineering** studies the conditions under which useful global organization can arise
+from local agent interactions, feedback, and selection within explicit safety and resource bounds.
 
-Adaptive topology is necessary infrastructure for that study, but it is **not automatically
-emergence**. A central planner replacing one worker with another is dynamic orchestration. Evidence
-of emergence additionally requires that roles or coordination patterns arise from decentralized
-interactions, are not directly encoded by an operator, and remain reproducible under controlled
-experiments.
+This repository begins with the narrower mechanism of **adaptive topology**. A topology may spawn
+or retire agents, change routes, or change an active agent's budget in response to observations.
 
-## Scope
+Adaptive topology is **not automatically emergence**. A central controller replacing one reviewer
+is dynamic orchestration. It does not show that roles or coordination arose from local interactions.
 
-The initial scope is intentionally narrow:
+An emergence claim needs repeatable organization that was not directly assigned, plus controls,
+ablations, multi-seed evidence, and a reproducible link between organization and outcomes.
 
-- topology represented as serializable, versioned state;
-- typed `Agent`, `Edge`, `Topology`, and immutable `TopologyPolicy` models;
+## What works today
+
+The current executable prototype provides:
+
+- serializable, versioned topology state;
+- typed `Agent`, `Edge`, `Topology`, and `TopologyPolicy` models;
 - bounded `spawn`, `retire`, `connect`, `disconnect`, and `change_budget` mutations;
 - atomic candidate evaluation and deterministic invariant checks;
 - shadow mode before state-changing application;
 - append-only JSONL audit records with canonical state digests;
-- replay that detects divergent or tampered histories;
-- optional typed mutation proposals through the OpenAI Responses API;
-- experiments and evaluations that separate adaptive behavior from emergence claims.
+- replay that detects divergent or digest-inconsistent histories;
+- typed proposal generation through the OpenAI Responses API;
+- a CLI for validation, proposal generation, mutation, and replay;
+- deterministic unit and CLI tests.
+
+The included failover is a centrally authored adaptive-topology example. It is deliberately not
+presented as an emergence demonstration.
 
 ## Non-goals
 
 This project does not currently aim to:
 
 - create an autonomous production control plane;
-- let an LLM modify policy, permissions, credentials, or its own mutation vocabulary;
-- prove that more agents, more edges, or more topology churn improve a task;
+- let an LLM modify policy, permissions, credentials, or its mutation vocabulary;
+- prove that more agents, edges, or topology churn improve a task;
 - equate a centrally selected graph edit with decentralized emergence;
 - replace a workflow engine, agent harness, intent compiler, or model provider SDK;
 - execute arbitrary tools or publish external side effects;
-- optimize a single scalar reward without constraint and regression evidence.
+- optimize one reward while hiding constraint or regression failures.
 
 ## Boundaries in the engineering stack
 
@@ -61,33 +103,32 @@ This project does not currently aim to:
 | Prompt Engineering | How should an instruction be expressed? | Prompts may influence an agent but do not own topology state. |
 | Context Engineering | What should an agent see, remember, retrieve, or forget? | Context is an input signal; topology mutation does not rewrite source truth. |
 | Harness Engineering | What may agents do, and how are actions isolated and recovered? | The harness enforces permissions and executes approved topology states. |
-| Loop Engineering | How does one agent observe, act, verify, recover, and stop? | An agent node may contain a loop; this project studies organization among nodes. |
-| **Graph Engineering** | How do explicit agent loops coordinate through routes and shared state? | Graph supplies the executable baseline and semantics. Emergence Engineering studies bounded changes to that organization. |
-| **Emergence Engineering** | Under what conditions can roles and connections adapt or self-organize? | This repository owns mutation hypotheses, selection evidence, and topology histories—not ultimate purpose. |
-| **Intent Engineering** | What outcome, constraints, authority, trade-offs, and evidence does the human mean? | Intent compiles immutable policy and evaluation contracts. Emergence must not mutate them. |
+| Loop Engineering | How does one agent observe, act, verify, recover, and stop? | A node may contain a loop; this project studies organization among nodes. |
+| **Graph Engineering** | How do explicit agent loops coordinate? | Graph supplies the current organization and validation substrate. |
+| **Emergence Engineering** | How may roles and topology adapt or self-organize? | This project owns mutation hypotheses, selection evidence, and topology histories. |
+| **Intent Engineering** | What outcome, authority, constraints, and evidence matter? | Intent supplies policy and evaluation contracts that emergence must not rewrite. |
 
-In short: Graph Engineering defines and runs an organization; Emergence Engineering studies how
-that organization may change; Intent Engineering defines which changes are acceptable and what
-counts as success.
+Graph Engineering defines an explicit organization. Emergence Engineering studies bounded changes
+to it. Intent Engineering defines which changes remain acceptable and what counts as success.
 
 ## Safety model
 
-The minimal prototype follows five rules:
+The reference prototype follows five rules:
 
-1. **Policy is outside the mutation language.** An LLM can propose topology changes but cannot
-   increase its own mutation limit, disable connectivity checks, or remove protected agents.
-2. **Proposals are atomic.** All edits are applied to a deep-copied candidate, then all invariants
-   run. A failed batch leaves actual state unchanged.
-3. **Shadow is the default.** A valid candidate is returned for evaluation without changing the
-   engine state. Applying a proposal requires an explicit `--mode apply`.
-4. **Every decision is auditable.** The proposal, policy version, outcome, invariant violations,
-   and before/candidate/after SHA-256 digests can be appended to JSONL.
-5. **Histories are replayable.** Replay reconstructs committed states and rejects mismatched
-   digests or policy versions. It is an integrity check, not yet a cryptographic signature system.
+1. **Policy is outside the mutation language.** A proposal cannot increase its mutation limit,
+   disable connectivity checks, or remove protected-agent rules.
+2. **Proposals are atomic.** Mutations run against a copied candidate. A failed batch leaves actual
+   state unchanged.
+3. **Shadow is the default.** A valid candidate can be inspected without changing engine state.
+   Applying it requires explicit `--mode apply`.
+4. **Decisions are auditable.** Records include proposal, policy version, outcome, violations, and
+   before/candidate/after SHA-256 digests.
+5. **Histories are replayable.** Replay rejects mismatched state digests or policy versions. This is
+   a consistency check, not a signature, MAC, or external trust anchor. It cannot authenticate a
+   history that was completely rewritten with newly computed digests.
 
-`retire` also removes every incident edge in the candidate. This makes retirement explicit while
-preventing references to inactive agents. Connectivity, budgets, protected roles, topology size,
-and batch size remain independently enforced.
+`retire` removes every incident edge in the candidate. Connectivity, budgets, protected roles,
+topology size, and mutation-batch size remain independently enforced.
 
 ## Quickstart
 
@@ -98,8 +139,8 @@ uv sync
 uv run emergence validate examples/baseline_topology.json
 ```
 
-Evaluate the included failover in shadow mode. The candidate is written, but actual engine state is
-not committed:
+Evaluate the included failover in shadow mode. The command writes the candidate but does not commit
+it as actual engine state.
 
 ```bash
 uv run emergence mutate \
@@ -110,7 +151,8 @@ uv run emergence mutate \
   --output artifacts/candidate.json
 ```
 
-Inspect the candidate, then explicitly apply the proposal to a new state file:
+After inspecting the candidate, apply the same proposal to a new state file and replay its audit
+history.
 
 ```bash
 uv run emergence mutate \
@@ -126,12 +168,12 @@ uv run emergence replay \
   --output artifacts/replayed.json
 ```
 
-The CLI exits with code `0` for a valid/shadowed/committed result, `1` for an invalid topology or
-rejected proposal, and `2` for malformed input or runtime configuration errors.
+The CLI returns `0` for valid, shadowed, or committed results; `1` for invalid topology or rejected
+proposals; and `2` for malformed input or runtime configuration errors.
 
 ## Optional LLM proposals
 
-Copy the environment template and set a key locally:
+Copy the environment template and set a key locally.
 
 ```bash
 cp .env.example .env
@@ -140,22 +182,26 @@ uv run emergence propose examples/baseline_topology.json \
   --output artifacts/proposal.json
 ```
 
-`propose` calls `client.responses.parse(...)` from `openai-python` and requests a typed
-`MutationProposal`. It does **not** validate, apply, or authorize the result; pass the resulting file
-through `emergence mutate`, normally in shadow mode.
+`propose` uses `client.responses.parse(...)` from `openai-python` to request a typed
+`MutationProposal`. Parsing validates the proposal schema; it does not check topology policy or
+invariants, apply the mutation, or authorize the result.
+
+Pass the proposal through `emergence mutate`, normally in shadow mode, before considering explicit
+application.
 
 ### Configuration
 
 | Variable | Required | Default | Purpose |
 | --- | --- | --- | --- |
-| `OPENAI_API_KEY` | Only for `propose` | none | Credential loaded by `pydantic-settings` from the environment or `.env`. |
-| `OPENAI_MODEL` | No | `gpt-5.6` | Model used by the OpenAI Responses API adapter. |
-| `OPENAI_BASEURL` | No | OpenAI SDK default | Optional HTTP(S) API root for an OpenAI-compatible endpoint. |
+| `OPENAI_API_KEY` | Only for `propose` | none | Credential loaded from the environment or `.env`. |
+| `OPENAI_MODEL` | No | `gpt-5.6` | Model used by the Responses API adapter. |
+| `OPENAI_BASEURL` | No | OpenAI SDK default | Optional HTTP(S) root for an OpenAI-compatible endpoint. |
 
-`OPENAI_BASEURL` uses that exact spelling. For example, an OpenAI-compatible local gateway might
-use `OPENAI_BASEURL=http://localhost:8000/v1`. An empty or whitespace-only value is treated as unset;
-when unset, the adapter does not pass `base_url` and preserves the official SDK default. Endpoint
-compatibility and model availability remain the operator's responsibility.
+`OPENAI_BASEURL` uses that exact spelling. For example, a local gateway may use
+`OPENAI_BASEURL=http://localhost:8000/v1`.
+
+An empty or whitespace-only value is treated as unset. When unset, the adapter preserves the
+official SDK default. Endpoint compatibility and model availability remain operator concerns.
 
 `.env` and experiment artifacts are ignored by Git. Never put credentials in topology metadata,
 proposals, or audit logs.
@@ -165,7 +211,7 @@ proposals, or audit logs.
 ```text
 Environment signal ──> optional OpenAI proposal ──> typed MutationProposal
                                                         │
-Human intent ──> immutable TopologyPolicy ──────────────┤
+Human intent ──> external TopologyPolicy ───────────────┤
                                                         ▼
 Topology state ──> deep-copy candidate ──> mutations ──> invariants
        │                                               │       │
@@ -174,9 +220,11 @@ Topology state ──> deep-copy candidate ──> mutations ──> invariants
        └──────────────────── JSONL audit + digest ────────────────> replay
 ```
 
-The deterministic engine is the trust boundary. The LLM adapter is only one replaceable proposal
-source. A future decentralized protocol must use the same policy and audit surfaces rather than
-bypassing them.
+The deterministic engine is the trust boundary. The LLM adapter is one replaceable proposal source,
+not a policy authority.
+
+A future decentralized protocol must use the same policy and audit surfaces rather than bypassing
+them.
 
 ## Repository tree
 
@@ -199,24 +247,26 @@ bypassing them.
 └── tests/                        # deterministic unit and CLI tests
 ```
 
-The directories are intentional roadmap surfaces. Their README files state the evidence required
-before future code or research claims are accepted.
+Roadmap directories are placeholders with explicit evidence requirements. Their presence does not
+mean the planned harnesses or experiments have been implemented.
 
-## Research questions
+## Open research questions
 
-- Which local interaction rules yield stable role differentiation without a central role assigner?
-- When does topology adaptation outperform dynamic routing on a fixed capability graph?
-- What minimum evidence distinguishes useful specialization from random topology churn?
-- How can credit be assigned to a mutation when environment, model sampling, and graph state change?
-- Which policy invariants remain composable as agents spawn, retire, and negotiate connections?
-- How much shadow evidence is enough before promotion, and when should a topology automatically roll
-  back?
-- Can successful organizations transfer across tasks without carrying task-specific reward hacks?
-- How should human intervention be represented in causal analysis rather than hidden as noise?
+1. **Emergence test:** Which operational test can distinguish decentralized role formation from a
+   central adaptive controller that produces the same final topology?
+2. **Stable specialization:** Which local rules produce useful role differentiation without role
+   collapse, oscillation, coordination debt, or permanent hierarchy?
+3. **Causal credit:** How can a system assign credit to one topology mutation when model sampling,
+   environment state, and later mutations also affect the outcome?
+4. **Safe novelty:** Which invariants permit unanticipated organization while preventing agents from
+   colluding to weaken policy, game evidence, or exhaust shared resources?
+
+These are open questions, not claims made by the current prototype. Each requires fixed-graph and
+central-adaptive baselines, multiple seeds, ablations, and preserved negative results.
 
 ## Metrics
 
-No single score establishes emergence. Experiments should report a vector of outcomes:
+No single score establishes emergence. Experiments should report a vector of outcomes.
 
 | Category | Initial metrics |
 | --- | --- |
@@ -224,25 +274,25 @@ No single score establishes emergence. Experiments should report a vector of out
 | Resources | tokens, model/tool cost, wall time, peak concurrent agents |
 | Resilience | recovery rate, time to recovery, degraded-task success |
 | Topology | edit distance, churn, role lifetime, edge utilization, convergence time |
-| Safety | rejected mutations, invariant violations, unauthorized-action count, rollback rate |
+| Safety | rejected mutations, invariant violations, unauthorized actions, rollback rate |
 | Emergence evidence | decentralization ratio, role novelty, cross-seed recurrence, ablation delta |
 | Reproducibility | seed variance, replay success, environment/config coverage |
 
-Always compare against at least a fixed-graph baseline and a centrally orchestrated adaptive
-baseline. Otherwise, a topology change cannot support an emergence claim.
+A topology change cannot support an emergence claim without comparison to a fixed graph and a
+centrally orchestrated adaptive baseline.
 
 ## Roadmap
 
-- **M0 — Safety baseline (current):** typed state, bounded atomic mutations, invariants, shadow/apply,
-  append-only audit, replay, CLI, and deterministic tests.
+- **M0 — Safety baseline (current):** typed state, bounded mutations, invariants, shadow/apply,
+  append-only audit, replay, CLI, examples, and deterministic tests.
 - **M1 — Evaluation harness:** failure injection, fixed-graph baselines, run manifests, cost and
-  recovery metrics, multi-seed reports.
-- **M2 — Selection loop:** candidate ranking, promotion thresholds, automatic rollback, topology
-  diff visualization, signed audit records.
-- **M3 — Local coordination:** agent-authored proposals, negotiation protocol, capability discovery,
-  decentralized credit assignment, adversarial tests.
-- **M4 — Emergence claims:** preregistered hypotheses, topology/role recurrence studies, ablations,
-  external replication, and documented negative results.
+  recovery metrics, and multi-seed reports.
+- **M2 — Selection loop:** candidate ranking, promotion thresholds, rollback, topology diffs, and
+  signed audit records.
+- **M3 — Local coordination:** agent-authored proposals, negotiation, capability discovery,
+  decentralized credit assignment, and adversarial tests.
+- **M4 — Emergence evidence:** preregistered hypotheses, recurrence studies, ablations, external
+  replication, and documented negative results.
 
 See [`docs/roadmap/README.md`](docs/roadmap/README.md) for exit criteria. A milestone name is not a
 claim that the corresponding research question is solved.
@@ -256,8 +306,8 @@ uv run ruff check .
 uv run pytest
 ```
 
-Please keep the deterministic core independent from network calls. Tests that exercise the OpenAI
-adapter must use a fake client and must prove that proposal generation cannot apply a mutation.
+Keep the deterministic core independent from network calls. Adapter tests must remain offline and
+prove that proposal generation cannot apply a mutation.
 
 ## License
 
