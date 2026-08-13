@@ -1,0 +1,30 @@
+{
+  "reason": "The reviewer timed out in three consecutive controlled trials",
+  "expected_benefit": "Restore independent review while retaining the existing planner and implementer",
+  "evidence": [
+    "reviewer_timeout_count=3",
+    "fallback_reviewer_shadow_pass_rate=0.95"
+  ],
+  "mutations": [
+    {
+      "kind": "spawn",
+      "agent": {
+        "id": "fallback-reviewer",
+        "role": "Independently inspect the change and evidence",
+        "capabilities": ["review"],
+        "budget": 8000,
+        "state": "active"
+      }
+    },
+    {
+      "kind": "connect",
+      "source": "implementer",
+      "target": "fallback-reviewer",
+      "channel": "handoff"
+    },
+    {
+      "kind": "retire",
+      "agent_id": "reviewer"
+    }
+  ]
+}

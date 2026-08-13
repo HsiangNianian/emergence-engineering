@@ -1,0 +1,48 @@
+{
+  "topology_id": "contribution-team",
+  "objective": "Produce a correct, reviewed repository change",
+  "revision": 0,
+  "agents": {
+    "planner": {
+      "id": "planner",
+      "role": "Turn the request into an evidence-backed plan",
+      "capabilities": ["planning"],
+      "budget": 8000,
+      "state": "active"
+    },
+    "implementer": {
+      "id": "implementer",
+      "role": "Implement and locally verify the change",
+      "capabilities": ["coding", "testing"],
+      "budget": 16000,
+      "state": "active"
+    },
+    "reviewer": {
+      "id": "reviewer",
+      "role": "Independently inspect the change and evidence",
+      "capabilities": ["review"],
+      "budget": 8000,
+      "state": "active"
+    }
+  },
+  "edges": [
+    {"source": "planner", "target": "implementer", "channel": "handoff"},
+    {"source": "implementer", "target": "reviewer", "channel": "handoff"}
+  ],
+  "policy": {
+    "version": "1",
+    "min_active_agents": 2,
+    "max_active_agents": 5,
+    "max_total_agents": 8,
+    "max_edges": 10,
+    "max_mutations_per_proposal": 5,
+    "max_budget_per_agent": 24000,
+    "max_total_active_budget": 64000,
+    "allow_self_edges": false,
+    "require_weak_connectivity": true,
+    "protected_agents": ["planner"]
+  },
+  "metadata": {
+    "baseline": true
+  }
+}

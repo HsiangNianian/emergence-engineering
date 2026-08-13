@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+dist/
+build/
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+
+# Experiment output
+artifacts/
+*.jsonl
+
+# Editors and operating systems
+.DS_Store
+.idea/
+.vscode/

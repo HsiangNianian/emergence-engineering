@@ -1,0 +1,52 @@
+[project]
+name = "emergence-engineering"
+version = "0.1.0"
+description = "Bounded self-organization through adaptive roles and agent topologies."
+readme = "README.md"
+authors = [
+    { name = "HsiangNianian", email = "i@jyunko.cn" }
+]
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = [
+    "adaptive-topology",
+    "agent-engineering",
+    "emergence",
+    "multi-agent-systems",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Typing :: Typed",
+]
+dependencies = [
+    "openai>=2.0.0",
+    "pydantic>=2.11.0",
+    "pydantic-settings>=2.10.0",
+]
+
+[project.scripts]
+emergence = "emergence_engineering.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.4.0",
+    "ruff>=0.12.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.11.7,<0.12.0"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+addopts = "-ra"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
